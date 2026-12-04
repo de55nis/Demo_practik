@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Каталог — Тропа{% endblock %}
+{% block content %}
+<h1>Каталог туристического снаряжения</h1>
+<form class="filters" method="get">
+    <label>Поиск
+        <input type="search" name="search" value="{{ search }}" placeholder="Название или описание">
+    </label>
+    <label>Категория
+        <select name="category">
+            <option value="">Все категории</option>
+            {% for category in categories %}
+                <option value="{{ category }}" {% if category == selected_category %}selected{% endif %}>{{ category }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Сортировка
+        <select name="sort">
+            <option value="name" {% if sort == 'name' %}selected{% endif %}>По названию</option>
+            <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Цена по возрастанию</option>
+            <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Цена по убыванию</option>
+        </select>
+    </label>
+</form>
+<section class="catalog">
+    {% for product in products %}
+    <article class="card {% if product.stock <= 3 %}low-stock{% endif %}">
+        <a href="{{ url_for('product_detail', product_id=product.id) }}">
+            <img class="product-image" src="{{ url_for('static', filename='Images/' + product.image) }}"
+                 onerror="this.onerror=null;this.src='{{ url_for('static', filename='picture.png') }}';" alt="{{ product.name }}">
+            <div class="card-info">
+                <div class="maker">{{ product.manufacturer }}</div>
+                <h2>{{ product.name }}</h2>
+                <div class="category">{{ product.category }}</div>
+                <div class="availability">Количество: {% if product.stock > 5 %}много{% else %}мало{% endif %}</div>
+                <div class="material">{{ product.material }}</div>
+                <div class="price">{{ '%.2f'|format(product.price / 100) }} ₽</div>
+            </div>
+        </a>
+    </article>
+    {% else %}
+    <p>Товары по заданным условиям не найдены.</p>
+    {% endfor %}
+</section>
+{% endblock %}

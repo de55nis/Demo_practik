@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — Тропа{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('catalog') }}">← Назад к каталогу</a>
+<section class="product-detail">
+    <img src="{{ url_for('static', filename='Images/' + product.image) }}"
+         onerror="this.onerror=null;this.src='{{ url_for('static', filename='picture.png') }}';" alt="{{ product.name }}">
+    <div>
+        <h1>{{ product.name }}</h1>
+        <p><strong>Производитель:</strong> {{ product.manufacturer }}</p>
+        <p><strong>Категория:</strong> {{ product.category }}</p>
+        <p><strong>Цена:</strong> {{ '%.2f'|format(price / 100) }} ₽</p>
+        <p><strong>Материал:</strong> {{ product.material }}</p>
+        <p>{{ product.description }}</p>
+        <form method="post" action="{{ url_for('checkout') }}">
+            <label>Исполнение
+                <select name="product_variant_id" required>
+                    {% for variant in variants %}
+                        <option value="{{ variant.id }}">{{ variant.value }} — осталось {{ variant.stock }} шт.</option>
+                    {% else %}
+                        <option value="" disabled>Нет доступных исполнений</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>Количество
+                <input type="number" name="quantity" min="1" value="1" required>
+            </label>
+            <button type="submit" {% if not variants %}disabled{% endif %}>Оформить заказ</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

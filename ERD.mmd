@@ -1,0 +1,10 @@
+erDiagram
+    CATEGORIES ||--o{ SUBCATEGORIES : contains
+    CATEGORIES ||--o{ PRODUCTS : contains
+    SUBCATEGORIES ||--o{ PRODUCTS : contains
+    MANUFACTURERS ||--o{ PRODUCTS : makes
+    PRODUCTS ||--o{ PRODUCT_VARIANTS : has
+    VARIANTS ||--o{ PRODUCT_VARIANTS : describes
+    USERS ||--o{ ORDERS : creates
+    ORDERS ||--o{ ORDER_ITEMS : contains
+    PRODUCT_VARIANTS ||--o{ ORDER_ITEMS : is_in
